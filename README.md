@@ -1,7 +1,5 @@
-# Zilchen — Public Portfolio & Interactive Demos
+# Zilchen project portfolio
 
-Static site hosted on GitHub Pages at **https://zilchen-hq.github.io/**.
+[Portfolio](https://zilchen-hq.github.io/) with a spreadsheet matching exercise and a [Quote Inbox simulation](https://zilchen-hq.github.io/quote-inbox.html). All examples are fictional.
 
-- `index.html` — Services overview, fixed-price scope boundaries, FAQ, and contact (`zilchen1228@gmail.com`).
-- `quote-inbox.html` — Self-contained offline interactive demo of a duplicate-safe enquiry & quote inbox.
-- `assets/paynow-kit-cover.jpg` — Preview visual for the SME Invoice & Bank / PayNow Reconciliation Kit (Excel 2016+/365 & Google Sheets, zero macros).
+Open index.html directly in a browser. No build or server is required. Try losing a confirmation and retrying. The inbox should keep one record. Reset clears the in-memory map.

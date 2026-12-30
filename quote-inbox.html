@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none';">
-<title>Workshop quote inbox · Zilchen</title>
+<title>Quote Inbox demo · Zilchen</title>
 <style>
 :root{--ink:#162f2c;--muted:#50655f;--line:#d8dfd8;--pine:#123e35;--green:#17604d;--cream:#f6f6f1;--lime:#d6f890;--white:#fff;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -16,8 +16,8 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}butt
 @media(max-width:750px){.wrap{max-width:540px}.grid{grid-template-columns:1fr}.top{min-height:62px}.sub{display:none}.intro{padding:26px 0 17px}.intro p{font-size:15px}.seg{flex:1}.seg span{width:100%;text-align:center;padding:9px 4px;display:grid;place-items:center;font-size:13px;line-height:1.25}.segment{width:100%;align-items:stretch}.run{padding:7px;gap:2px;margin-bottom:14px}.run p{font-size:13px;padding:7px}.panel{padding:22px 19px}.tag{font-size:10px}.inbox{min-height:328px}.record{gap:8px}.action{margin-top:18px}.form .feedback{min-height:0}.note{margin-top:17px}.field{margin-top:14px}h2{font-size:21px}.top>div{gap:12px}.twocol{grid-template-columns:minmax(0,1fr) 80px}.count{gap:6px}}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div><span class="brand">ZILCHEN</span><span class="sub">Workshop enquiries</span></div><button class="reset" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset demo</button></header>
-<main><div class="intro"><div><h1>One request, one lead.</h1><p>Send a sample quote request. Retry it and see how the inbox avoids duplicates.</p></div><span class="tag">Offline demo</span></div>
+<header class="top"><div><a class="brand" style="color:inherit" href="./index.html">← Zilchen</a></div><button class="reset" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset demo</button></header>
+<main><div class="intro"><div><h1>Quote Inbox</h1><p>Self-contained demo with fictional data. Simulate a request, then retry it with the same ID. Nothing leaves this page.</p></div><span class="tag">Offline demo</span></div>
 <div class="run"><fieldset class="segment" id="modes" aria-label="Delivery scenario">
 <label class="seg"><input type="radio" name="mode" value="normal"><span>Normal delivery</span></label>
 <label class="seg"><input type="radio" name="mode" value="lost" checked><span>Lost confirmation</span></label>
@@ -25,18 +25,18 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}butt
 </fieldset><p id="hint"></p></div>
 <div class="grid">
 <form id="quote" class="panel form" autocomplete="off">
-<div class="eyebrow">01 &nbsp;/&nbsp; Customer view</div><h2>Request a workshop quote</h2>
+<div class="eyebrow">01 &nbsp;/&nbsp; Sender view</div><h2>Sample request</h2>
 <fieldset id="inputs" aria-label="Fictional request details">
-<label class="field">Sample customer<select id="who"><option>Maya Chen</option><option>Alex Tan</option><option>Sam Rivera</option></select></label>
+<label class="field">Sample group<select id="who"><option>Group A</option><option>Group B</option><option>Group C</option></select></label>
 <div class="twocol"><label class="field">Workshop<select id="course"><option>Block printing</option><option>Clay modelling</option><option>Bookbinding</option></select></label>
 <label class="field">Guests<input id="guests" type="number" value="8" min="1" max="40" step="1" required></label></div>
 </fieldset>
-<button class="action" id="send" type="submit"><span id="action">Send sample request</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button class="action" id="send" type="submit"><span id="action">Simulate delivery</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
 <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 <button type="button" id="again" class="minor" hidden>Start a new request</button>
 </form>
 <section class="panel inbox" aria-label="Workshop team inbox">
-<div class="tableHead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Staff view</div><h2>Quote inbox</h2></div><div class="count" aria-live="polite"><b id="count">0</b><span id="noun">leads</span></div></div>
+<div class="tableHead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Staff view</div><h2>Quote inbox</h2></div><div class="count" aria-live="polite"><b id="count">0</b><span id="noun">records</span></div></div>
 <div class="empty" id="empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 25 12 10h24l7 15v12H5ZM5 25h12l3 5h8l3-5h12M24 3v16m-6-6 6 6 6-6"/></svg><strong>Waiting for a request</strong><p>New enquiries will appear here.</p></div>
 <div class="records" id="records"></div>
 <div class="log"><div class="eyebrow">Delivery history</div><p id="start">No delivery attempts yet.</p><ol class="events" id="events" aria-live="polite" aria-label="Four latest delivery events"></ol></div>
@@ -45,7 +45,7 @@ button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}butt
 </main></div>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), channel=new MessageChannel(), leads=new Map();
+const $=id=>document.getElementById(id), channel=new MessageChannel(), records=new Map();
 const hints={normal:'The inbox saves the request and confirms delivery. Replay it to test a duplicate.',lost:'The first request arrives, but its confirmation gets lost. Retry to check the count.',offline:'The first attempt stops before the inbox. Restore it and retry the same request.'};
 const scenario=()=>document.querySelector('input[name=mode]:checked').value;
 let serial=1000,epoch=0,active=null,pending=false,attempts=0,done=false;
@@ -55,7 +55,7 @@ function note(tag,msg,kind){
  li.append(key,document.createTextNode(msg));$('events').prepend(li);$('start').hidden=true;
  while($('events').children.length>4)$('events').lastChild.remove();
 }
-function updateCount(){$('count').textContent=leads.size;$('noun').textContent=leads.size===1?'lead':'leads';$('empty').hidden=leads.size>0}
+function updateCount(){$('count').textContent=records.size;$('noun').textContent=records.size===1?'record':'records';$('empty').hidden=records.size>0}
 function addRecord(x){
  const row=document.createElement('div');row.className='record';
  const tag=document.createElement('div'),details=document.createElement('div'),name=document.createElement('strong'),course=document.createElement('small'),size=document.createElement('div');
@@ -65,25 +65,25 @@ channel.port2.onmessage=({data})=>{
  if(data.epoch!==epoch)return;
  const {item,mode,attempt}=data;
  if(mode==='offline'&&attempt===1){channel.port2.postMessage({epoch,id:item.id,result:'offline'});return}
- const existing=leads.has(item.id);
- if(!existing){leads.set(item.id,item);addRecord(item)}
+ const existing=records.has(item.id);
+ if(!existing){records.set(item.id,item);addRecord(item)}
  channel.port2.postMessage({epoch,id:item.id,result:mode==='lost'&&attempt===1?'lost':existing?'duplicate':'saved'})
 };
 channel.port1.onmessage=({data})=>{
  if(data.epoch!==epoch||data.id!==active?.id)return;
- const {result,id}=data;pending=false;$('send').disabled=false;done=result==='duplicate'||result==='saved';
+ const {result,id}=data;pending=false;$('send').disabled=false;if(document.activeElement===document.body)$('send').focus({preventScroll:true});done=result==='duplicate'||result==='saved';
  if(result==='offline'){
   note(id,'Inbox unavailable. Request held for retry.','alert');feedback('Inbox unavailable. Restore it and retry '+id+' to deliver this request.','warn');$('action').textContent='Restore inbox and retry'
  }else if(result==='lost'){
-  note(id,'Lead saved. Confirmation lost.','alert');feedback('No confirmation for '+id+'. Retry with the same request ID.','warn');$('action').textContent='Retry delivery'
+  note(id,'Record saved. Confirmation lost.','alert');feedback('No confirmation for '+id+'. Retry with the same request ID.','warn');$('action').textContent='Retry delivery'
  }else{
-  if(result==='duplicate'){note(id,'Repeat recognised. Existing lead kept.','ok');feedback('Already received. The inbox kept one copy of '+id+'.','good')}
-  else{note(id,'Lead saved and confirmation received.','ok');feedback('Request '+id+' received. You can replay it to check for duplicates.','good')}
+  if(result==='duplicate'){note(id,'Repeat recognised. Existing record kept.','ok');feedback('Already received. The inbox kept one copy of '+id+'.','good')}
+  else{note(id,'Record saved and confirmation received.','ok');feedback('Request '+id+' received. You can replay it to check for duplicates.','good')}
   $('action').textContent='Replay same request';$('again').hidden=false
  }
 };
 function ready(){
- active=null;pending=false;attempts=0;done=false;$('inputs').disabled=false;$('modes').disabled=false;$('again').hidden=true;$('send').disabled=false;$('action').textContent='Send sample request';$('hint').textContent=hints[scenario()];feedback('Choose a sample customer and a group of 1–40 guests.')
+ active=null;pending=false;attempts=0;done=false;$('inputs').disabled=false;$('modes').disabled=false;$('again').hidden=true;$('send').disabled=false;$('action').textContent='Simulate delivery';$('hint').textContent=hints[scenario()];feedback('Choose a sample group and a group of 1–40 guests.')
 }
 $('quote').addEventListener('submit',e=>{
  e.preventDefault();if(pending)return;
@@ -94,6 +94,6 @@ $('quote').addEventListener('submit',e=>{
 });
 $('again').onclick=()=>{if(!done||pending)return;ready();$('who').selectedIndex=($('who').selectedIndex+1)%$('who').options.length;$('who').focus()};
 $('modes').onchange=()=>{$('hint').textContent=hints[scenario()]};
-$('reset').onclick=()=>{epoch++;serial=1000;leads.clear();$('quote').reset();document.querySelector('input[value=lost]').checked=true;$('events').replaceChildren();$('records').replaceChildren();$('start').hidden=false;updateCount();ready()};
+$('reset').onclick=()=>{epoch++;serial=1000;records.clear();$('quote').reset();document.querySelector('input[value=lost]').checked=true;$('events').replaceChildren();$('records').replaceChildren();$('start').hidden=false;updateCount();ready()};
 ready();
 </script></body></html>
