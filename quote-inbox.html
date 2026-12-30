@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<title>Workshop quote inbox · Zilchen</title>
+<style>
+:root{--ink:#162f2c;--muted:#50655f;--line:#d8dfd8;--pine:#123e35;--green:#17604d;--cream:#f6f6f1;--lime:#d6f890;--white:#fff;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0}button:disabled{cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,.seg input:focus-visible+span{outline:3px solid #d98d40;outline-offset:3px}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
+.wrap{width:min(1096px,91%);margin:auto}.top,.top>div,.row,.right,.run,.segment,.action,.between,.labels,.tableHead,.record,.event{display:flex;align-items:center}
+.top,.between,.row,.tableHead{justify-content:space-between;gap:12px}.top{min-height:74px;border-bottom:1px solid #cbd5cb}.top>div{gap:23px}.brand{font-size:18px;font-weight:700;letter-spacing:4px}.sub{border-left:1px solid #b9c8bf;padding-left:22px;font-size:14px;color:var(--muted)}.reset,.minor{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;min-height:42px}.reset:hover,.minor:hover{text-decoration:underline}h1,h2,p,ol,fieldset{margin:0}h1{font:normal clamp(41px,4.65vw,67px)/1.06 Georgia,serif;letter-spacing:-.045em}h2{font-size:23px;line-height:1.3;letter-spacing:-.65px;font-weight:600}.intro{padding:36px 0 25px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}.intro p{margin-top:12px;color:var(--muted);font-size:16px}.tag,.eyebrow,.meta{font:600 11px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}.tag{color:var(--green);display:flex;align-items:center;gap:9px;padding-bottom:5px;white-space:nowrap}.tag:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--green)}
+.run{justify-content:space-between;gap:24px;margin-bottom:22px;background:#e5eae2;border-radius:13px;padding:11px}.segment{flex:none;gap:3px;padding:0;border:0;min-width:0}.seg{cursor:pointer;position:relative;display:flex}.seg input{position:absolute;opacity:0;width:1px;height:1px}.seg span{display:block;padding:10px 15px;border:1px solid transparent;font-weight:550;font-size:14px;border-radius:8px;color:#3a534b}.seg input:checked+span{background:var(--white);border-color:#d2dcd1;color:var(--ink);box-shadow:0 2px 3px #1636270d}.seg input:disabled+span{cursor:default}.seg input:disabled:not(:checked)+span{opacity:.58}.run p{flex:1;font-size:14px;color:#355148;padding-right:13px;line-height:1.45}
+.grid{display:grid;grid-template-columns: .92fr 1.08fr;gap:18px;align-items:stretch}.panel{border-radius:19px;border:1px solid var(--line);padding:29px 31px 24px;background:white;min-width:0}.eyebrow{color:var(--green);margin-bottom:6px}.form{display:flex;flex-direction:column}.form fieldset{border:0;padding:0;min-width:0}.field{margin-top:18px;display:block;font-weight:550;font-size:14px}.field select,.field input{margin-top:6px;display:block;width:100%;padding:0 12px;border:1px solid #c4d0c8;background:#fcfdfa;border-radius:8px;font-size:16px;font-weight:400;height:46px;min-width:0}.field select:disabled,.field input:disabled{opacity:1;color:#4b5d57;background:#f1f4f0;-webkit-text-fill-color:#4b5d57}.twocol{display:grid;grid-template-columns:1fr 104px;gap:14px}.action{background:var(--green);color:white;justify-content:space-between;min-height:50px;width:100%;padding:0 18px;border-radius:9px;font-weight:600;font-size:16px;margin:23px 0 0;transition:background .15s}.action:hover{background:#124537}.action:disabled{opacity:.7}.action svg{width:22px}.minor{color:var(--green);margin-top:6px}.feedback{font-size:14px;color:var(--muted);margin-top:13px;min-height:42px}.feedback.warn{color:#89511f}.feedback.good{color:#17604d}
+.inbox{background:#123c34;color:#fff;border-color:#123c34;display:flex;flex-direction:column}.inbox .eyebrow{color:#b6d7c8}.count{display:flex;gap:9px;align-items:center;font-size:14px;color:#d7e9df}.count b{font-size:28px;line-height:1;font-weight:500;letter-spacing:-1px;color:var(--lime);font-variant-numeric:tabular-nums}.tableHead{padding-bottom:19px;border-bottom:1px solid #427064}.empty{flex:1;display:grid;place-content:center;text-align:center;padding:20px 0;color:#c9dfd3;font-size:14px}.empty svg{width:55px;height:55px;stroke-width:1.15;display:block;margin:0 auto 13px;color:var(--lime)}.empty strong{font-size:17px;color:#fff;display:block;margin-bottom:4px}.records{max-height:222px;overflow:auto}.record{gap:13px;border-bottom:1px solid #376356;padding:15px 1px}.record .meta{color:var(--lime);font-size:12px;letter-spacing:.35px}.record strong{font-size:16px;font-weight:550}.record small{display:block;color:#cfdfd8;font-size:13px}.record .size{margin-left:auto;text-align:right;font-size:13px;color:#d2e6db}.log{padding-top:17px;border-top:1px solid #427064;margin-top:auto}.log .eyebrow{margin-bottom:10px}.events{padding:0;list-style:none}.event{font-size:13px;gap:10px;padding:4px 0;color:#e1ede6;line-height:1.45}.event::before{content:'';width:6px;height:6px;border-radius:50%;background:#b6cfc4;flex:none}.event.ok::before{background:var(--lime)}.event.alert::before{background:#ffc478}.event code{font:12px var(--mono);color:#b6d7c8}.log p{color:#bdd4cb;font-size:14px}.note{margin:23px 0 30px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;font-size:13px}.note svg{width:17px;height:17px;margin-top:1px}
+[hidden]{display:none!important}@media(max-width:930px){.run{align-items:flex-start;flex-direction:column;gap:7px}.run p{padding:3px 7px}.intro{align-items:flex-start;flex-direction:column;gap:9px}.tag{padding:0}.grid{grid-template-columns:1fr 1fr}.panel{padding:24px 21px}.twocol{grid-template-columns:1fr 84px;gap:9px}.record{flex-wrap:wrap}}
+@media(max-width:750px){.wrap{max-width:540px}.grid{grid-template-columns:1fr}.top{min-height:62px}.sub{display:none}.intro{padding:26px 0 17px}.intro p{font-size:15px}.seg{flex:1}.seg span{width:100%;text-align:center;padding:9px 4px;display:grid;place-items:center;font-size:13px;line-height:1.25}.segment{width:100%;align-items:stretch}.run{padding:7px;gap:2px;margin-bottom:14px}.run p{font-size:13px;padding:7px}.panel{padding:22px 19px}.tag{font-size:10px}.inbox{min-height:328px}.record{gap:8px}.action{margin-top:18px}.form .feedback{min-height:0}.note{margin-top:17px}.field{margin-top:14px}h2{font-size:21px}.top>div{gap:12px}.twocol{grid-template-columns:minmax(0,1fr) 80px}.count{gap:6px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div><span class="brand">ZILCHEN</span><span class="sub">Workshop enquiries</span></div><button class="reset" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>Reset demo</button></header>
+<main><div class="intro"><div><h1>One request, one lead.</h1><p>Send a sample quote request. Retry it and see how the inbox avoids duplicates.</p></div><span class="tag">Offline demo</span></div>
+<div class="run"><fieldset class="segment" id="modes" aria-label="Delivery scenario">
+<label class="seg"><input type="radio" name="mode" value="normal"><span>Normal delivery</span></label>
+<label class="seg"><input type="radio" name="mode" value="lost" checked><span>Lost confirmation</span></label>
+<label class="seg"><input type="radio" name="mode" value="offline"><span>Inbox offline</span></label>
+</fieldset><p id="hint"></p></div>
+<div class="grid">
+<form id="quote" class="panel form" autocomplete="off">
+<div class="eyebrow">01 &nbsp;/&nbsp; Customer view</div><h2>Request a workshop quote</h2>
+<fieldset id="inputs" aria-label="Fictional request details">
+<label class="field">Sample customer<select id="who"><option>Maya Chen</option><option>Alex Tan</option><option>Sam Rivera</option></select></label>
+<div class="twocol"><label class="field">Workshop<select id="course"><option>Block printing</option><option>Clay modelling</option><option>Bookbinding</option></select></label>
+<label class="field">Guests<input id="guests" type="number" value="8" min="1" max="40" step="1" required></label></div>
+</fieldset>
+<button class="action" id="send" type="submit"><span id="action">Send sample request</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+<button type="button" id="again" class="minor" hidden>Start a new request</button>
+</form>
+<section class="panel inbox" aria-label="Workshop team inbox">
+<div class="tableHead"><div><div class="eyebrow">02 &nbsp;/&nbsp; Staff view</div><h2>Quote inbox</h2></div><div class="count" aria-live="polite"><b id="count">0</b><span id="noun">leads</span></div></div>
+<div class="empty" id="empty"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 25 12 10h24l7 15v12H5ZM5 25h12l3 5h8l3-5h12M24 3v16m-6-6 6 6 6-6"/></svg><strong>Waiting for a request</strong><p>New enquiries will appear here.</p></div>
+<div class="records" id="records"></div>
+<div class="log"><div class="eyebrow">Delivery history</div><p id="start">No delivery attempts yet.</p><ol class="events" id="events" aria-live="polite" aria-label="Four latest delivery events"></ol></div>
+</section></div>
+<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></svg><span>Fictional customers only. The form and inbox run inside this page. No emails are sent. Refreshing clears all requests.</span></div>
+</main></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), channel=new MessageChannel(), leads=new Map();
+const hints={normal:'The inbox saves the request and confirms delivery. Replay it to test a duplicate.',lost:'The first request arrives, but its confirmation gets lost. Retry to check the count.',offline:'The first attempt stops before the inbox. Restore it and retry the same request.'};
+const scenario=()=>document.querySelector('input[name=mode]:checked').value;
+let serial=1000,epoch=0,active=null,pending=false,attempts=0,done=false;
+function feedback(msg,kind=''){$('feedback').textContent=msg;$('feedback').className='feedback '+kind}
+function note(tag,msg,kind){
+ const li=document.createElement('li'), key=document.createElement('code');key.textContent=tag;li.className='event '+kind;
+ li.append(key,document.createTextNode(msg));$('events').prepend(li);$('start').hidden=true;
+ while($('events').children.length>4)$('events').lastChild.remove();
+}
+function updateCount(){$('count').textContent=leads.size;$('noun').textContent=leads.size===1?'lead':'leads';$('empty').hidden=leads.size>0}
+function addRecord(x){
+ const row=document.createElement('div');row.className='record';
+ const tag=document.createElement('div'),details=document.createElement('div'),name=document.createElement('strong'),course=document.createElement('small'),size=document.createElement('div');
+ tag.className='meta';tag.textContent=x.id;name.textContent=x.who;course.textContent=x.course;details.append(name,course);size.className='size';size.textContent=x.guests+(x.guests===1?' guest':' guests');row.append(tag,details,size);$('records').prepend(row);$('records').scrollTop=0;updateCount()
+}
+channel.port2.onmessage=({data})=>{
+ if(data.epoch!==epoch)return;
+ const {item,mode,attempt}=data;
+ if(mode==='offline'&&attempt===1){channel.port2.postMessage({epoch,id:item.id,result:'offline'});return}
+ const existing=leads.has(item.id);
+ if(!existing){leads.set(item.id,item);addRecord(item)}
+ channel.port2.postMessage({epoch,id:item.id,result:mode==='lost'&&attempt===1?'lost':existing?'duplicate':'saved'})
+};
+channel.port1.onmessage=({data})=>{
+ if(data.epoch!==epoch||data.id!==active?.id)return;
+ const {result,id}=data;pending=false;$('send').disabled=false;done=result==='duplicate'||result==='saved';
+ if(result==='offline'){
+  note(id,'Inbox unavailable. Request held for retry.','alert');feedback('Inbox unavailable. Restore it and retry '+id+' to deliver this request.','warn');$('action').textContent='Restore inbox and retry'
+ }else if(result==='lost'){
+  note(id,'Lead saved. Confirmation lost.','alert');feedback('No confirmation for '+id+'. Retry with the same request ID.','warn');$('action').textContent='Retry delivery'
+ }else{
+  if(result==='duplicate'){note(id,'Repeat recognised. Existing lead kept.','ok');feedback('Already received. The inbox kept one copy of '+id+'.','good')}
+  else{note(id,'Lead saved and confirmation received.','ok');feedback('Request '+id+' received. You can replay it to check for duplicates.','good')}
+  $('action').textContent='Replay same request';$('again').hidden=false
+ }
+};
+function ready(){
+ active=null;pending=false;attempts=0;done=false;$('inputs').disabled=false;$('modes').disabled=false;$('again').hidden=true;$('send').disabled=false;$('action').textContent='Send sample request';$('hint').textContent=hints[scenario()];feedback('Choose a sample customer and a group of 1–40 guests.')
+}
+$('quote').addEventListener('submit',e=>{
+ e.preventDefault();if(pending)return;
+ if(!active){active=Object.freeze({id:'Q'+(++serial),who:$('who').value,course:$('course').value,guests:$('guests').valueAsNumber});$('inputs').disabled=true;$('modes').disabled=true}
+ pending=true;$('send').disabled=true;$('again').hidden=true;attempts++;$('action').textContent='Sending…';feedback('Checking '+active.id+'…');
+ const packet={epoch,item:active,mode:scenario(),attempt:attempts};
+ setTimeout(()=>{if(packet.epoch===epoch)channel.port1.postMessage(packet)},280)
+});
+$('again').onclick=()=>{if(!done||pending)return;ready();$('who').selectedIndex=($('who').selectedIndex+1)%$('who').options.length;$('who').focus()};
+$('modes').onchange=()=>{$('hint').textContent=hints[scenario()]};
+$('reset').onclick=()=>{epoch++;serial=1000;leads.clear();$('quote').reset();document.querySelector('input[value=lost]').checked=true;$('events').replaceChildren();$('records').replaceChildren();$('start').hidden=false;updateCount();ready()};
+ready();
+</script></body></html>

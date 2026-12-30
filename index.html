@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zilchen — Fixed-Price Spreadsheet, Website &amp; HTML Tool Fixes (24–72h)</title>
+<meta name="description" content="Fixed-price, fast-turnaround fixes for Excel and Google Sheets reconciliation, WordPress and small-business websites, and single-page HTML quote tools.">
+<style>
+  :root {
+    --bg: #fff; --bg-alt: #f5f7fa; --surface: #fff; --text: #16202b;
+    --muted: #566575; --border: #e3e8ef; --brand: #2f6fed; --brand-dark: #1f4fb8;
+    --accent: #0f9d8c; --shadow: 0 1px 3px rgba(20,30,45,.08),0 6px 20px rgba(20,30,45,.06);
+    --radius: 14px; --maxw: 1080px;
+  }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#0e151d;--bg-alt:#131d27;--surface:#16222e;--text:#e7eef5;--muted:#9fb0c0;
+    --border:#25333f;--brand:#5b8cff;--brand-dark:#8aa4ff;--accent:#35c9b7;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35); } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--brand); }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+  header { position:sticky; top:0; z-index:20; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--border); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand { font-weight:800; letter-spacing:-.02em; font-size:1.25rem; text-decoration:none; color:var(--text); } .brand span { color:var(--brand); }
+  .nav-links { display:flex; gap:20px; align-items:center; }
+  .nav-links a:not(.btn) { color:var(--muted); text-decoration:none; font-size:.95rem; font-weight:500; } .nav-links a:hover { color:var(--text); }
+  .btn { display:inline-block; font-weight:700; font-size:.95rem; padding:11px 18px; border-radius:10px; text-decoration:none; background:var(--brand); color:#fff; transition:background .15s ease,transform .05s ease; } .btn:hover { background:var(--brand-dark); } .btn:active { transform:translateY(1px); }
+  .btn-accent { background:var(--accent); color:#fff; } .btn-accent:hover { filter:brightness(.92); }
+  .btn-ghost { background:transparent; color:var(--brand); border:1px solid var(--border); } .btn-ghost:hover { background:var(--bg-alt); }
+  @media (max-width:680px) { .nav-links a:not(.btn) { display:none; } }
+  .hero { padding:72px 0 52px; text-align:center; }
+  .eyebrow { display:inline-block; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+  h1 { font-size:clamp(2rem,5vw,3.1rem); line-height:1.1; letter-spacing:-.025em; margin:0 0 16px; }
+  .sub { font-size:1.12rem; color:var(--muted); max-width:650px; margin:0 auto 28px; }
+  .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .trust { margin-top:22px; color:var(--muted); font-size:.9rem; }
+  section { padding:52px 0; }
+  .section-head { text-align:center; max-width:680px; margin:0 auto 34px; }
+  .section-head h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); letter-spacing:-.02em; margin:0 0 10px; }
+  .section-head p { color:var(--muted); margin:0; }
+  .grid { display:grid; gap:20px; }
+  .services .grid { grid-template-columns:repeat(3,1fr); }
+  @media (max-width:900px) { .services .grid { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .card .icon { font-size:1.55rem; margin-bottom:10px; }
+  .card h3 { margin:0 0 8px; font-size:1.18rem; letter-spacing:-.01em; }
+  .price { font-size:1.35rem; font-weight:800; color:var(--brand); margin:6px 0 14px; } .price small { font-size:.85rem; font-weight:500; color:var(--muted); }
+  .card ul { margin:0 0 16px; padding-left:18px; color:var(--text); } .card li { margin:6px 0; font-size:.94rem; }
+  .scope { margin-top:auto; padding-top:14px; border-top:1px dashed var(--border); }
+  .scope-title { font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-bottom:6px; font-weight:700; }
+  .scope ul { margin:0 0 16px; padding-left:16px; font-size:.88rem; color:var(--muted); }
+  .demos .grid { grid-template-columns:repeat(2,1fr); }
+  @media (max-width:760px) { .demos .grid { grid-template-columns:1fr; } }
+  .demo { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .demo .thumb { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--border); background:#0f2942; }
+  .demo .preview { aspect-ratio:4/3; padding:28px; background:linear-gradient(135deg,#123c34 0%,#17604d 55%,#0e2b25 100%); color:#fff; border-bottom:1px solid var(--border); display:flex; flex-direction:column; justify-content:center; gap:12px; }
+  .demo .preview .pill { display:inline-block; width:fit-content; font-size:.74rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#d6f890; border:1px solid rgba(214,248,144,.45); padding:4px 11px; border-radius:999px; }
+  .demo .preview strong { font-size:1.55rem; line-height:1.15; letter-spacing:-.02em; }
+  .demo .preview span { font-size:.95rem; color:#d7e9df; line-height:1.45; }
+  .demo .body { padding:22px 24px; flex:1; display:flex; flex-direction:column; }
+  .demo h3 { margin:10px 0 6px; font-size:1.15rem; } .demo p { margin:0 0 16px; color:var(--muted); font-size:.94rem; }
+  .demo .tag { display:inline-block; width:fit-content; font-size:.75rem; font-weight:700; color:var(--accent); background:color-mix(in srgb,var(--accent) 14%,transparent); padding:3px 10px; border-radius:999px; }
+  .demo .cta-row { margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; }
+  details { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:4px 18px; margin-bottom:12px; }
+  details summary { cursor:pointer; font-weight:600; padding:14px 0; list-style:none; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::after { content:"+"; float:right; color:var(--brand); font-size:1.3rem; font-weight:700; }
+  details[open] summary::after { content:"–"; }
+  details p { margin:0 0 14px; color:var(--muted); }
+  .contact { text-align:center; background:var(--bg-alt); border-radius:var(--radius); padding:44px 24px; }
+  .contact h2 { margin:0 0 10px; }
+  .contact p { color:var(--muted); max-width:560px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--border); padding:26px 0; color:var(--muted); font-size:.88rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; } footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top">Zil<span>chen</span></a>
+<nav class="nav-links" aria-label="Primary">
+<a href="#services">Services</a><a href="#demos">Live Demos &amp; Kit</a><a href="#faq">FAQ</a>
+<a class="btn" href="mailto:zilchen1228@gmail.com?subject=Fixed%20Quote%20Request">Request a Quote</a>
+</nav></div></header>
+<main id="top">
+<div class="wrap hero">
+<span class="eyebrow">Fixed-Price Fixes · 24–72h Turnaround</span>
+<h1>Broken spreadsheet or website? Fixed cleanly at a clear price.</h1>
+<p class="sub">Practical, fixed-price help for Excel and Google Sheets reconciliation, WordPress and small-business website bugs, and single-page HTML quote tools. No retainers, no surprises.</p>
+<div class="hero-actions">
+  <a class="btn" href="mailto:zilchen1228@gmail.com?subject=Fixed%20Quote%20Request">Request a Fixed Quote</a>
+  <a class="btn btn-accent" href="#reconciliation-kit">PayNow Reconciliation Kit (US$24)</a>
+  <a class="btn btn-ghost" href="./quote-inbox.html">Try Live Interactive Demo</a>
+</div>
+<p class="trust">Clear scope in writing before work starts · AI-assisted checks with manual verification · PayPal Goods &amp; Services.</p>
+</div>
+
+<section id="services" class="services"><div class="wrap">
+<div class="section-head"><h2>Three fixed-price services</h2><p>Send a redacted sample file or page URL by email and receive a clear fixed quote and delivery window within one day.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">📊</div><h3>Excel / Google Sheets Cleanup &amp; Reconciliation</h3><div class="price">US$35–150 <small>fixed</small></div><ul><li>Clean messy rows, duplicates &amp; broken formulas</li><li>Reconcile invoices against bank / PayNow exports</li><li>Exact integer-cent checks with clear exception flags</li><li>Zero macros — works in Excel &amp; Google Sheets</li></ul><div class="scope"><div class="scope-title">Scope boundary</div><ul><li>Included: files/CSV exports you provide</li><li>Not included: accounting/tax advice or live ERP migrations</li></ul><a class="btn btn-ghost" href="mailto:zilchen1228@gmail.com?subject=Spreadsheet%20Cleanup%20Quote">Email Sample for Quote</a></div></article>
+<article class="card"><div class="icon">🛠️</div><h3>WordPress &amp; Small-Business Website Fixes</h3><div class="price">US$45–180 <small>fixed</small></div><ul><li>Fix broken links, 404 errors &amp; specific reported bugs</li><li>Repair mobile &amp; desktop layout glitches</li><li>Check contact form display &amp; validation</li><li>Before/after proof &amp; concise rollback note</li></ul><div class="scope"><div class="scope-title">Scope boundary</div><ul><li>Included: targeted fixes on existing sites</li><li>Not included: full redesigns, malware cleanup, or retainers</li></ul><a class="btn btn-ghost" href="mailto:zilchen1228@gmail.com?subject=Website%20Bug%20Fix%20Quote">Email URLs for Quote</a></div></article>
+<article class="card"><div class="icon">🧩</div><h3>Single-Page HTML Quote Calculator / Landing Page</h3><div class="price">US$65–220 <small>fixed</small></div><ul><li>Interactive quote calculator using your pricing rules</li><li>Clean, fast mobile-responsive HTML/CSS/JS</li><li>Editable pricing values — zero monthly SaaS fees</li><li>Ready-to-upload files with handover notes</li></ul><div class="scope"><div class="scope-title">Scope boundary</div><ul><li>Included: self-contained single-page HTML tool</li><li>Not included: payment gateways, logins, or backend databases</li></ul><a class="btn btn-ghost" href="mailto:zilchen1228@gmail.com?subject=HTML%20Quote%20Tool%20Enquiry">Email Rules for Quote</a></div></article>
+</div></div></section>
+
+<section id="demos" class="demos"><div class="wrap">
+<div class="section-head"><h2>Working demos &amp; digital download</h2><p>Test our interactive browser demo directly or order the verified Invoice &amp; PayNow Reconciliation Kit.</p></div>
+<div class="grid">
+<article class="demo">
+  <div class="preview">
+    <span class="pill">Offline Browser Demo · Zero Network Calls</span>
+    <strong>Workshop Quote Inbox</strong>
+    <span>Send a sample enquiry, simulate a lost confirmation or offline inbox, and verify how duplicate leads are prevented deterministically.</span>
+  </div>
+  <div class="body"><span class="tag">Live Interactive Demo</span><h3>Duplicate-Safe Quote Inbox</h3><p>A self-contained single-page enquiry form and staff inbox demonstrating idempotent retry handling and delivery audit logs with zero backend dependencies.</p><div class="cta-row"><a class="btn" href="./quote-inbox.html">Launch Live Demo →</a></div></div>
+</article>
+<article id="reconciliation-kit" class="demo">
+  <img class="thumb" src="./assets/paynow-kit-cover.jpg" alt="SME Invoice and Bank / PayNow Reconciliation Kit preview showing Match_Engine and exact-cent statuses">
+  <div class="body"><span class="tag">Digital Download · US$24 (Launch US$19)</span><h3>SME Invoice &amp; Bank / PayNow Reconciliation Kit</h3><p>Includes a pre-loaded Sample workbook (6 invoices / 8 payments), a clean Blank monthly template (499 rows), and a Quick-Start Guide. Works offline in Excel 2016+/365 &amp; Google Sheets with zero macros and 17 explicit reason codes.</p><div class="cta-row"><a class="btn btn-accent" href="mailto:zilchen1228@gmail.com?subject=Order%20PayNow%20Reconciliation%20Kit%20(Launch%20US%2419)">Order Kit via Email + PayPal →</a></div></div>
+</article>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="section-head"><h2>Frequently asked</h2><p>Clear terms upfront so there are no surprises.</p></div>
+<details open><summary>How fast is delivery?</summary><p>Most jobs are delivered within 24–72 hours of confirming written scope. Digital kit orders are delivered by email once PayPal Goods &amp; Services payment clears.</p></details>
+<details><summary>How does payment work?</summary><p>Fixed price is agreed in writing before work starts. Payment is accepted via PayPal Goods &amp; Services (or an agreed transfer route). Larger jobs may split 50% upfront and 50% on verified delivery.</p></details>
+<details><summary>What does "AI-assisted checks with manual verification" mean?</summary><p>AI tools help speed up drafting and systematic checks, and every deliverable is tested and manually verified against your agreed acceptance criteria before handover.</p></details>
+<details><summary>Is Zilchen a registered company?</summary><p>No. Zilchen is an independent small studio, not a registered corporate entity. Written quotes, contracts, and invoices are issued personally by the founder upon scope confirmation.</p></details>
+<details><summary>Why are there no client logos or testimonials?</summary><p>We never publish invented reviews or borrowed logos. Try the live interactive demo above or inspect our reconciliation kit preview instead; real testimonials will only be added with client permission.</p></details>
+<details><summary>How do I start?</summary><p>Email zilchen1228@gmail.com with a short description and any redacted sample file or page URL. You will receive a clear fixed quote and timeline within one day.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<h2>Got a broken spreadsheet or website?</h2><p>Send a redacted sample or page URL and get a fixed quote within one day. Zero upfront commitment.</p>
+<div class="hero-actions">
+  <a class="btn" href="mailto:zilchen1228@gmail.com?subject=Fixed%20Quote%20Request">zilchen1228@gmail.com</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© <span id="year"></span> Zilchen · Independent studio (not a registered corporate entity; founder contracts personally) · AI-assisted with manual verification.</span>
+<a href="mailto:zilchen1228@gmail.com">zilchen1228@gmail.com</a>
+</div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
